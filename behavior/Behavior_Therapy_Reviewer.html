@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Behavior Therapy Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eff3f5;--pane:#fbfdfe;--ink:#13262e;--mut:#586d75;--line:#d5e0e5;--soft:#e3ecf0;--hl:#e0a526;--onk:#fff;--c1:#1f6f8b;--c2:#b8541f;--c3:#2f7d4f;--c4:#6b4a9a;--c5:#8a5a12;--sea:#0f2a35}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a1418;--pane:#11212a;--ink:#e8f2f6;--mut:#9ab2bc;--line:#233b46;--soft:#182d37;--onk:#0a1418;--c1:#6cc3e0;--c2:#ffad7a;--c3:#7fd9a0;--c4:#c3a3f0;--c5:#e8c75a;--sea:#050d11}}
+:root[data-theme=dark]{--bg:#0a1418;--pane:#11212a;--ink:#e8f2f6;--mut:#9ab2bc;--line:#233b46;--soft:#182d37;--onk:#0a1418;--c1:#6cc3e0;--c2:#ffad7a;--c3:#7fd9a0;--c4:#c3a3f0;--c5:#e8c75a;--sea:#050d11}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hl);z-index:80}
+.hero{background:var(--sea);color:#e6ecf8;padding:48px 6vw 70px}.hero div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:0 0 14px}.hero p{max-width:62ch;margin:0;color:#aab8d6}
+.tiles{max-width:1240px;margin:-34px auto 0;padding:0 6vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:relative}
+.tile{text-decoration:none;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:11px 14px}
+.tile b{display:block;font-size:.76rem;color:var(--k)}.tile span{font:700 1rem/1.2 "Bricolage Grotesque"}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:30px;max-width:1240px;margin:auto;padding:36px 6vw 70px}
+aside{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:13px}
+aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;margin-bottom:8px}
+.g>button{all:unset;width:100%;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:9px;font-weight:700;font-size:.92rem}
+.g>button:hover{background:var(--soft)}.g>button i{width:11px;height:11px;border-radius:3px;background:var(--k)}
+.g ul{list-style:none;margin:0 0 6px 14px;padding:0 0 0 9px;border-left:2px solid var(--line);display:none}.g.open ul{display:block}
+.g li a{display:block;padding:4px 8px;border-radius:7px;color:var(--mut);text-decoration:none;font-size:.86rem;line-height:1.35}
+.g li a:hover,.g li a.on{color:var(--ink);background:var(--soft)}.g li a.on{font-weight:700;box-shadow:inset 3px 0 var(--k)}.hide{display:none!important}
+#tb{all:unset;cursor:pointer;margin-top:8px;font-size:.78rem;color:var(--mut);padding:5px 10px;border:1px solid var(--line);border-radius:8px}#tg{display:none}
+main{min-width:0}section.lesson{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,4vw,42px) 28px;margin-bottom:30px;overflow:hidden}
+.lh{margin:0 calc(-1*clamp(16px,4vw,42px)) 18px;padding:26px clamp(16px,4vw,42px) 20px;background:var(--k);color:var(--onk);display:flex;gap:16px;align-items:center}
+.lh .num{font:800 clamp(3rem,8vw,5rem)/.8 "Bricolage Grotesque";opacity:.9}.lh h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.08}.lh p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+h3{font-size:1.4rem;margin:30px 0 9px;line-height:1.15}
+.big{background:var(--soft);border-left:5px solid var(--hl);padding:12px 17px;border-radius:0 12px 12px 0;margin:14px 0;font-weight:600}
+.big small{display:block;font:700 .7rem Figtree;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;margin:0}
+dl div{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--bg)}dt{font-weight:700;color:var(--k)}dd{margin:2px 0 0;font-size:.94rem;line-height:1.5}
+ul.b,ol.b{padding-left:1.2em;margin:.4em 0}li{margin:.2em 0}
+.tw{overflow-x:auto;margin:13px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.92rem;line-height:1.45}
+th{background:var(--k);color:var(--onk);text-align:left;font:700 .8rem Figtree;letter-spacing:.05em;text-transform:uppercase}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:700;font-size:.86rem}.flow span{background:var(--k);color:var(--onk);padding:5px 12px;border-radius:8px}
+.note{font-size:.88rem;color:var(--ink);border:1px dashed var(--c5);border-radius:10px;padding:9px 14px;margin:14px 0;background:var(--bg)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:600;font-size:.88rem;color:var(--mut)}.fx button,.fn button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:.86rem}
+.fx button.on{background:var(--k);border-color:var(--k);color:var(--onk)}
+.scene{perspective:1400px}#card{all:unset;display:block;width:100%;cursor:pointer;position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .5s}#card.f{transform:rotateY(180deg)}
+#card .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+#card .ft{background:var(--soft);border:2px solid var(--line);font:700 clamp(1.3rem,3vw,2rem)/1.25 "Bricolage Grotesque"}
+#card .bk{background:var(--k);color:var(--onk);transform:rotateY(180deg);font:500 clamp(1rem,2vw,1.25rem)/1.6 Figtree}
+#card small{font:700 .72rem Figtree;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.fn{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.fn .no{border-color:var(--c5);color:var(--c5)}.fn .yes{border-color:var(--c3);color:var(--c3)}
+button:focus-visible,a:focus-visible,input:focus-visible,#card:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+footer{text-align:center;color:var(--mut);padding:0 6vw 60px;font-size:.88rem}
+@media(max-width:900px){.wrap{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);max-height:none;border-radius:0 14px 14px 0;z-index:70;transform:translateX(-105%);transition:.25s}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#tg{display:block;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--hl);color:#241a00;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div id="bar"></div>
+<div class="hero"><div><h1>Behavior Therapy</h1><p>Key figures and assumptions, classical and operant conditioning, social learning, the ABC model, goals, roles, techniques, applications in schools, strengths and limitations. Then drill 25 flashcards.</p></div></div>
+<nav class="tiles">
+<a class="tile" href="#s1" style="--k:var(--c1)"><b>1</b><span>What is it?</span></a>
+<a class="tile" href="#s2" style="--k:var(--c2)"><b>2</b><span>Learning theories</span></a>
+<a class="tile" href="#s3" style="--k:var(--c3)"><b>3</b><span>Goals &amp; roles</span></a>
+<a class="tile" href="#s4" style="--k:var(--c4)"><b>4</b><span>Techniques</span></a>
+<a class="tile" href="#s5" style="--k:var(--c5)"><b>5</b><span>Strengths &amp; limits</span></a>
+<a class="tile" href="#fcs" style="--k:var(--c1)"><b>⚡</b><span>25 flashcards</span></a></nav>
+<div class="wrap">
+<aside id="side"><input id="q" type="search" placeholder="Search topics…"><div id="tree"></div><button id="tb">Dark / light</button></aside>
+<main>
+
+<section class="lesson" id="s1" style="--k:var(--c1)" data-t="1 · What is it?"><div class="lh"><div class="num">1</div><div><h2>What is behavior therapy?</h2><p>Definition, key figures, assumptions, present focus</p></div></div>
+<h3>Definition</h3>
+<div class="big"><small>Behavior therapy</small>An action-oriented, evidence-based approach that changes <b>observable behaviors</b> through learning principles. It emphasizes the present (current problems) rather than past events. “Change can be measured”: behavior is assessed, modified and evaluated.</div>
+<h3>Key figures</h3>
+<div class="tw"><table><thead><tr><th>Figure</th><th>Contribution</th></tr></thead><tbody>
+<tr><td>B.F. Skinner</td><td>Operant conditioning, reinforcement, learning through consequences</td></tr>
+<tr><td>Ivan Pavlov</td><td>Classical conditioning, associative learning</td></tr>
+<tr><td>Albert Bandura</td><td>Social Learning Theory: modeling, self-efficacy</td></tr>
+<tr><td>Marsha Linehan</td><td>DBT (Dialectical Behavior Therapy), emotion regulation</td></tr></tbody></table></div>
+<h3>Basic assumptions and present focus</h3>
+<ul class="b"><li>Behavior is learned, so it can be <b>unlearned or relearned</b>.</li><li>Treatment targets observable behavior, not unconscious processes.</li><li>Interventions are individualized and based on assessment.</li><li>Emphasizes collaboration, goals and empirical evaluation.</li><li>Present focus: the therapist asks “What is happening now?” and “What behaviors can we modify today?”</li></ul></section>
+
+<section class="lesson" id="s2" style="--k:var(--c2)" data-t="2 · Learning theories"><div class="lh"><div class="num">2</div><div><h2>Learning theories</h2><p>Classical, operant, social learning and the ABC model</p></div></div>
+<h3>Three ways of learning</h3>
+<div class="tw"><table><thead><tr><th>Theory</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Classical conditioning (Pavlov)</td><td>A neutral stimulus becomes associated with an automatic response</td><td>A student becomes anxious at the school bell because it signals a stressful subject</td></tr>
+<tr><td>Operant conditioning (Skinner)</td><td>Behavior is shaped by reinforcement (increases behavior) and punishment (decreases behavior)</td><td>A student studies harder after praise and high grades</td></tr>
+<tr><td>Social learning (Bandura)</td><td>People learn by observing and imitating others: modeling, self-efficacy, vicarious learning</td><td>A shy student participates more after seeing classmates praised for reciting</td></tr></tbody></table></div>
+<h3>Functional Behavioral Assessment (FBA)</h3>
+<p>Examines the <b>ABC model</b> to understand why a behavior occurs and how to modify it.</p>
+<div class="flow"><span>Antecedent</span><span>Behavior</span><span>Consequence</span></div>
+<div class="note">Example: student disrupts class → gets teacher attention → behavior repeats.</div></section>
+
+<section class="lesson" id="s3" style="--k:var(--c3)" data-t="3 · Goals & roles"><div class="lh"><div class="num">3</div><div><h2>Goals &amp; roles</h2><p>What it aims for and who does what</p></div></div>
+<h3>Goals (Corey)</h3>
+<ul class="b"><li>Increase adaptive behaviors; decrease maladaptive behaviors.</li><li>Improve emotional regulation; teach new skills.</li><li>Create measurable, observable change.</li></ul>
+<h3>Therapist and client</h3>
+<dl><div><dt>Therapist</dt><dd>Active teacher, coach and consultant: formulates goals with clients, uses evidence-based strategies, gives feedback and monitors progress.</dd></div><div><dt>Client</dt><dd>Participates actively: monitors behavior, practices skills, completes homework and implements changes. Collaborative, not passive.</dd></div></dl></section>
+
+<section class="lesson" id="s4" style="--k:var(--c4)" data-t="4 · Techniques"><div class="lh"><div class="num">4</div><div><h2>Techniques &amp; applications</h2><p>Core techniques, CBT, ABA and school use</p></div></div>
+<h3>Behavioral techniques</h3>
+<p>Overview: relaxation training, systematic desensitization, exposure therapies, modeling, behavior rehearsal, reinforcement programs, token economies, skills training.</p>
+<div class="tw"><table><thead><tr><th>Technique</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>Systematic desensitization</td><td>Step-by-step facing of feared situations while staying relaxed</td><td>Speak to the mirror → small group → whole class</td></tr>
+<tr><td>Exposure therapy</td><td>Facing feared stimuli without avoidance until anxiety decreases (habituation)</td><td>Approaching teachers with small questions</td></tr>
+<tr><td>Modeling</td><td>Learning by observing someone perform the desired behavior</td><td>Watching peers role-play assertive communication</td></tr>
+<tr><td>Behavior rehearsal</td><td>Practicing new behaviors in session until confident</td><td>Role-playing saying “No” to peer pressure</td></tr>
+<tr><td>Token economy</td><td>Desired behaviors earn tokens or points exchangeable for privileges</td><td>Class points redeemable for extra recess</td></tr></tbody></table></div>
+<h3>CBT, ABA and schools</h3>
+<dl><div><dt>Cognitive-behavioral approaches</dt><dd>Corey notes modern behavior therapy integrates cognitive factors (CBT, DBT, mindfulness), adding thoughts, beliefs and emotions.</dd></div><div><dt>Applied Behavior Analysis (ABA)</dt><dd>Uses behavioral principles to teach functional skills; often used in schools and with autism; reinforcement, prompting and structured teaching.</dd></div><div><dt>In schools</dt><dd>Classroom management, behavior contracts, academic motivation programs, anger management, social skills training, study habits and organization.</dd></div></dl></section>
+
+<section class="lesson" id="s5" style="--k:var(--c5)" data-t="5 · Strengths & limits"><div class="lh"><div class="num">5</div><div><h2>Strengths, limitations &amp; integration</h2><p>Where it works well and where it falls short</p></div></div>
+<h3>Strengths and limitations</h3>
+<div class="tw"><table><thead><tr><th>Strengths</th><th>Limitations</th></tr></thead><tbody>
+<tr><td>Evidence-based</td><td>May overlook emotions or deeper issues</td></tr>
+<tr><td>Measurable outcomes</td><td>Techniques can be misused without proper assessment</td></tr>
+<tr><td>Structured and clear</td><td>Some clients find it too structured</td></tr>
+<tr><td>Effective for anxiety, phobias, anger, social skills</td><td>Cultural mismatch if not sensitively applied</td></tr>
+<tr><td>Works well in school settings</td><td></td></tr></tbody></table></div>
+<h3>Integrating with other approaches</h3>
+<p>Behavior therapy can be combined with <b>CBT</b> (thought–behavior link), <b>mindfulness</b>, <b>humanistic approaches</b> (collaboration) and <b>family therapy</b> (system supports).</p></section>
+
+<section class="lesson" id="fcs" style="--k:var(--c1)" data-t="⚡ · Flashcards"><div class="lh"><div class="num">⚡</div><div><h2>25 flashcards</h2><p>Click the card or press Space to flip; ← → to move</p></div></div>
+<h3>Flashcard deck</h3>
+<div class="fx"><span id="cnt"></span><button id="sh">Shuffle</button><button id="ag">Review “again” only</button></div>
+<div class="scene"><button id="card" aria-label="Flip card"><div class="fc ft"><small id="st"></small><span id="qq"></span></div><div class="fc bk"><small>Answer</small><span id="aa"></span></div></button></div>
+<div class="fn"><button id="pv">← Prev</button><button class="no" id="no">Again</button><button class="yes" id="ye">Got it</button><button id="nx">Next →</button></div>
+<p id="sc" style="text-align:center;color:var(--mut);font-size:.88rem"></p></section>
+</main></div>
+<button id="tg">☰ Topics</button>
+<footer>Study aid built from Lesson 7: Behavior Therapy (Mr. Symon M. Carpiso). Verify details against your own handout.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=`What is behavior therapy?|An action-oriented, evidence-based approach that changes observable behavior through learning principles, focusing on the present.
+Motto of behavior therapy?|“Change can be measured”: behavior is assessed, modified and evaluated.
+B.F. Skinner?|Operant conditioning, reinforcement, learning through consequences.
+Ivan Pavlov?|Classical conditioning, associative learning.
+Albert Bandura?|Social Learning Theory: modeling, self-efficacy, vicarious learning.
+Marsha Linehan?|Dialectical Behavior Therapy (DBT) and emotion regulation.
+Basic assumptions of behavior therapy?|Behavior is learned so it can be unlearned or relearned; targets observable behavior; individualized by assessment; collaborative, goal-based and empirically evaluated.
+Present-focus questions?|“What is happening now?” and “What behaviors can we modify today?”
+Classical conditioning?|A neutral stimulus becomes associated with an automatic response (Pavlov); e.g., anxiety at the school bell.
+Operant conditioning?|Behavior shaped by reinforcement (increases it) and punishment (decreases it) (Skinner); e.g., studying harder for praise.
+Social learning theory?|People learn by observing and imitating others (Bandura); e.g., a shy student speaks after seeing classmates praised.
+Functional Behavioral Assessment (FBA)?|Examines the ABC model to understand why a behavior occurs and how to modify it.
+ABC model?|Antecedent, Behavior, Consequence; e.g., disrupts class → gets teacher attention → behavior repeats.
+Goals of behavior therapy (Corey)?|Increase adaptive behaviors, decrease maladaptive ones, improve emotional regulation, teach new skills, create measurable change.
+Role of the therapist?|Active teacher, coach and consultant: formulates goals, uses evidence-based strategies, gives feedback, monitors progress.
+Role of the client?|Actively monitors behavior, practices skills, does homework and implements changes; collaborative, not passive.
+Systematic desensitization?|Gradually facing feared situations step by step while relaxed; e.g., mirror, then small group, then whole class.
+Exposure therapy?|Facing feared stimuli without avoidance until anxiety decreases (habituation).
+Modeling?|Learning by observing someone perform the desired behavior, e.g., peers role-playing assertive communication.
+Behavior rehearsal?|Practicing new behaviors in session until confident, e.g., role-playing saying “No” to peer pressure.
+Token economy?|Desired behaviors earn tokens or points exchangeable for privileges, e.g., extra recess.
+Cognitive-behavioral approaches?|Corey’s integration of cognitive factors (CBT, DBT, mindfulness), adding thoughts, beliefs and emotions.
+Applied Behavior Analysis (ABA)?|Uses behavioral principles to teach functional skills; common in schools and with autism; reinforcement, prompting, structured teaching.
+Behavior therapy in schools?|Classroom management, behavior contracts, academic motivation, anger management, social skills training, study habits.
+Strengths vs. limitations?|Strengths: evidence-based, measurable, structured, effective for anxiety, phobias, anger, social skills. Limits: may overlook emotions, misuse without assessment, too structured, cultural mismatch.`.split('\n').map(l=>l.split('|'));
+let ord=D.map((_,i)=>i),i=0,known={};
+const draw=()=>{const c=D[ord[i]];$('#card').classList.remove('f');$('#qq').textContent=c[0];$('#aa').textContent=c[1];$('#cnt').textContent='Card '+(i+1)+' of '+ord.length;$('#st').textContent=known[ord[i]]==1?'Got it':known[ord[i]]==2?'Again':'';
+$('#sc').textContent='Got it: '+Object.values(known).filter(v=>v==1).length+' · Again: '+Object.values(known).filter(v=>v==2).length+' · Total: '+D.length};
+const mv=d=>{i=(i+d+ord.length)%ord.length;draw()},mark=v=>{known[ord[i]]=v;mv(1)};
+$('#card').onclick=()=>$('#card').classList.toggle('f');$('#nx').onclick=()=>mv(1);$('#pv').onclick=()=>mv(-1);$('#ye').onclick=()=>mark(1);$('#no').onclick=()=>mark(2);
+$('#sh').onclick=()=>{ord=D.map((_,k)=>k);for(let n=ord.length-1;n>0;n--){const j=Math.random()*(n+1)|0;[ord[n],ord[j]]=[ord[j],ord[n]]}i=0;$('#ag').classList.remove('on');draw()};
+$('#ag').onclick=()=>{const on=$('#ag').classList.toggle('on');ord=on?D.map((_,k)=>k).filter(k=>known[k]==2):D.map((_,k)=>k);if(!ord.length){$('#ag').classList.remove('on');ord=D.map((_,k)=>k)}i=0;draw()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1);if(e.key===' '&&e.target.id!=='card'){e.preventDefault();$('#card').classList.toggle('f')}});
+draw();
+const tree=$('#tree'),gs=[];
+$$('section.lesson').forEach(s=>{const g=document.createElement('div');g.className='g';g.setAttribute('style',s.getAttribute('style'));const b=document.createElement('button');b.innerHTML='<i></i>'+s.dataset.t.split(' · ')[1];const ul=document.createElement('ul');g.append(b,ul);tree.append(g);b.onclick=()=>g.classList.toggle('open');
+$$('#'+s.id+' h3').forEach((h,n)=>{h.id=s.id+'-'+n;const li=document.createElement('li');li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';ul.append(li);gs.push({a:li.firstChild,h,g})})});
+gs[0].g.classList.add('open');
+const spy=()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';let on=null;for(const x of gs){if(x.h.getBoundingClientRect().top<160)on=x;else break}
+if(on){gs.forEach(x=>x.a.classList.toggle('on',x===on));if(!$('#q').value)$$('.g').forEach(g=>g.classList.toggle('open',g===on.g))}};addEventListener('scroll',spy,{passive:true});spy();
+$('#q').oninput=e=>{const v=e.target.value.toLowerCase().trim();$$('.g').forEach(g=>{let hit=0;g.querySelectorAll('li').forEach(li=>{const x=gs.find(o=>o.a===li.firstChild);const m=!v||li.textContent.toLowerCase().includes(v)||x.h.parentElement.textContent.toLowerCase().includes(v);li.classList.toggle('hide',!m);if(m)hit=1});g.classList.toggle('hide',!hit);if(v&&hit)g.classList.add('open')})};
+$('#tb').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+$('#tg').onclick=()=>$('#side').classList.add('open');
+$('#side').onclick=e=>{if(e.target.closest('a'))$('#side').classList.remove('open')};
+document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target)&&e.target.id!=='tg')s.classList.remove('open')});
+</script></body></html>
