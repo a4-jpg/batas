@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cognitive Behavior Therapy Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f7;--pane:#fcfcff;--ink:#171b33;--mut:#5b6080;--line:#d9dcea;--soft:#e6e8f3;--hl:#e0a526;--onk:#fff;--c1:#3a4fa0;--c2:#b8541f;--c3:#2a7a6b;--c4:#7a3b8a;--c5:#8a5a12;--sea:#141a3a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0f1c;--pane:#141829;--ink:#eaecf8;--mut:#9aa0c0;--line:#262b45;--soft:#1b2038;--onk:#0c0f1c;--c1:#8fa4f0;--c2:#ffad7a;--c3:#6fd1b8;--c4:#d9a3ea;--c5:#e8c75a;--sea:#070914}}
+:root[data-theme=dark]{--bg:#0c0f1c;--pane:#141829;--ink:#eaecf8;--mut:#9aa0c0;--line:#262b45;--soft:#1b2038;--onk:#0c0f1c;--c1:#8fa4f0;--c2:#ffad7a;--c3:#6fd1b8;--c4:#d9a3ea;--c5:#e8c75a;--sea:#070914}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hl);z-index:80}
+.hero{background:var(--sea);color:#e6ecf8;padding:48px 6vw 70px}.hero div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:0 0 14px}.hero p{max-width:62ch;margin:0;color:#aab8d6}
+.tiles{max-width:1240px;margin:-34px auto 0;padding:0 6vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:relative}
+.tile{text-decoration:none;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:11px 14px}
+.tile b{display:block;font-size:.76rem;color:var(--k)}.tile span{font:700 1rem/1.2 "Bricolage Grotesque"}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:30px;max-width:1240px;margin:auto;padding:36px 6vw 70px}
+aside{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:13px}
+aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;margin-bottom:8px}
+.g>button{all:unset;width:100%;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:9px;font-weight:700;font-size:.92rem}
+.g>button:hover{background:var(--soft)}.g>button i{width:11px;height:11px;border-radius:3px;background:var(--k)}
+.g ul{list-style:none;margin:0 0 6px 14px;padding:0 0 0 9px;border-left:2px solid var(--line);display:none}.g.open ul{display:block}
+.g li a{display:block;padding:4px 8px;border-radius:7px;color:var(--mut);text-decoration:none;font-size:.86rem;line-height:1.35}
+.g li a:hover,.g li a.on{color:var(--ink);background:var(--soft)}.g li a.on{font-weight:700;box-shadow:inset 3px 0 var(--k)}.hide{display:none!important}
+#tb{all:unset;cursor:pointer;margin-top:8px;font-size:.78rem;color:var(--mut);padding:5px 10px;border:1px solid var(--line);border-radius:8px}#tg{display:none}
+main{min-width:0}section.lesson{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,4vw,42px) 28px;margin-bottom:30px;overflow:hidden}
+.lh{margin:0 calc(-1*clamp(16px,4vw,42px)) 18px;padding:26px clamp(16px,4vw,42px) 20px;background:var(--k);color:var(--onk);display:flex;gap:16px;align-items:center}
+.lh .num{font:800 clamp(3rem,8vw,5rem)/.8 "Bricolage Grotesque";opacity:.9}.lh h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.08}.lh p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+h3{font-size:1.4rem;margin:30px 0 9px;line-height:1.15}
+.big{background:var(--soft);border-left:5px solid var(--hl);padding:12px 17px;border-radius:0 12px 12px 0;margin:14px 0;font-weight:600}
+.big small{display:block;font:700 .7rem Figtree;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;margin:0}
+dl div{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--bg)}dt{font-weight:700;color:var(--k)}dd{margin:2px 0 0;font-size:.94rem;line-height:1.5}
+ul.b,ol.b{padding-left:1.2em;margin:.4em 0}li{margin:.2em 0}
+.tw{overflow-x:auto;margin:13px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.92rem;line-height:1.45}
+th{background:var(--k);color:var(--onk);text-align:left;font:700 .8rem Figtree;letter-spacing:.05em;text-transform:uppercase}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:700;font-size:.86rem}.flow span{background:var(--k);color:var(--onk);padding:5px 12px;border-radius:8px}
+.note{font-size:.88rem;color:var(--ink);border:1px dashed var(--c5);border-radius:10px;padding:9px 14px;margin:14px 0;background:var(--bg)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:600;font-size:.88rem;color:var(--mut)}.fx button,.fn button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:.86rem}
+.fx button.on{background:var(--k);border-color:var(--k);color:var(--onk)}
+.scene{perspective:1400px}#card{all:unset;display:block;width:100%;cursor:pointer;position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .5s}#card.f{transform:rotateY(180deg)}
+#card .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+#card .ft{background:var(--soft);border:2px solid var(--line);font:700 clamp(1.3rem,3vw,2rem)/1.25 "Bricolage Grotesque"}
+#card .bk{background:var(--k);color:var(--onk);transform:rotateY(180deg);font:500 clamp(1rem,2vw,1.25rem)/1.6 Figtree}
+#card small{font:700 .72rem Figtree;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.fn{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.fn .no{border-color:var(--c5);color:var(--c5)}.fn .yes{border-color:var(--c3);color:var(--c3)}
+button:focus-visible,a:focus-visible,input:focus-visible,#card:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+footer{text-align:center;color:var(--mut);padding:0 6vw 60px;font-size:.88rem}
+@media(max-width:900px){.wrap{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);max-height:none;border-radius:0 14px 14px 0;z-index:70;transform:translateX(-105%);transition:.25s}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#tg{display:block;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--hl);color:#241a00;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div id="bar"></div>
+<div class="hero"><div><h1>Cognitive Behavior Therapy</h1><p>Ellis’s REBT (irrational musts, the ABCDE framework, goals, roles, techniques) and Beck’s Cognitive Therapy (negative cognitive triad, generic cognitive model, cognitive distortions). Then drill 25 flashcards.</p></div></div>
+<nav class="tiles">
+<a class="tile" href="#s1" style="--k:var(--c1)"><b>1</b><span>REBT: disturbance</span></a>
+<a class="tile" href="#s2" style="--k:var(--c2)"><b>2</b><span>The ABCDE model</span></a>
+<a class="tile" href="#s3" style="--k:var(--c3)"><b>3</b><span>REBT process</span></a>
+<a class="tile" href="#s4" style="--k:var(--c4)"><b>4</b><span>REBT techniques</span></a>
+<a class="tile" href="#s5" style="--k:var(--c5)"><b>5</b><span>Beck’s CT</span></a>
+<a class="tile" href="#s6" style="--k:var(--c1)"><b>6</b><span>Beck’s model</span></a>
+<a class="tile" href="#fcs" style="--k:var(--c2)"><b>⚡</b><span>25 flashcards</span></a></nav>
+<div class="wrap">
+<aside id="side"><input id="q" type="search" placeholder="Search topics…"><div id="tree"></div><button id="tb">Dark / light</button></aside>
+<main>
+
+<section class="lesson" id="s1" style="--k:var(--c1)" data-t="1 · REBT: disturbance"><div class="lh"><div class="num">1</div><div><h2>REBT: view of disturbance</h2><p>Albert Ellis and the three irrational musts</p></div></div>
+<h3>View of emotional disturbance</h3>
+<ul class="b"><li>Disturbance comes from <b>irrational beliefs learned in childhood</b>, re-created and reinforced throughout life.</li><li>Self-defeating beliefs persist through <b>autosuggestion and self-repetition</b>; people behave consistently with them.</li><li>Disturbance is maintained more by our own ongoing reinforcement than by others’ influence.</li><li>Self-blame and self-damning are core parts of many emotional problems.</li><li>Psychological health requires ending blame (of self and others) and developing <b>unconditional self-acceptance</b>.</li><li>People turn preferences into rigid “shoulds,” “musts” and “oughts,” and these dogmatic demands cause emotional disruption.</li></ul>
+<h3>Ellis’s three basic irrational “musts”</h3>
+<ol class="b"><li>“I must do well and be loved and approved by others.”</li><li>“Other people must treat me fairly, kindly, and well.”</li><li>“The world must be comfortable, gratifying, and just, giving me everything I want.”</li></ol>
+<div class="note">These core beliefs inevitably lead to self-defeat and emotional disturbance, and because people internalize and maintain them, good psychological health is hard to achieve.</div></section>
+
+<section class="lesson" id="s2" style="--k:var(--c2)" data-t="2 · The ABCDE model"><div class="lh"><div class="num">2</div><div><h2>The ABCDE model</h2><p>Activating event to new effective philosophy</p></div></div>
+<h3>A–B–C</h3>
+<div class="flow"><span>A Activating event</span><span>B Beliefs</span><span>C Consequences</span><span>D Disputing</span><span>E New effective philosophy</span></div>
+<div class="tw"><table><thead><tr><th>Part</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>A: Activating event</td><td>An event, adversity or a person’s interpretation of it. A does <b>not</b> directly cause emotional consequences.</td></tr>
+<tr><td>B: Beliefs</td><td>Beliefs, evaluations or interpretations of A; they largely create C.</td></tr>
+<tr><td>C: Consequences</td><td>Emotional and behavioral reactions, healthy or unhealthy. Depression after divorce comes from beliefs about rejection or failure (B), not the divorce (A).</td></tr>
+<tr><td>D: Disputing</td><td>Challenging irrational beliefs in three steps: <b>detecting</b> them, <b>debating</b> them (logic and evidence), and <b>discriminating</b> rational from irrational beliefs. Uses logical, empirical and pragmatic questioning, in sessions and daily life.</td></tr>
+<tr><td>E: New effective philosophy</td><td>New rational beliefs replace irrational ones, giving healthier emotions and more effective behaviors; followed by homework.</td></tr></tbody></table></div>
+<p><b>Core principle:</b> people create their own emotional disturbance through irrational beliefs, so change happens when we change <b>B</b>, not A. Common beliefs to dispute: absolutistic shoulds and musts, <b>awfulizing</b> and <b>self-downing</b>.</p>
+<h3>Worked example: failing a quiz</h3>
+<dl><div><dt>A</dt><dd>You fail the long quiz.</dd></div><div><dt>B (irrational)</dt><dd>“I’m so stupid. I must always get high grades or else I’m a failure.”</dd></div><div><dt>C</dt><dd>Depressed and ashamed, avoids studying, afraid to participate.</dd></div><div><dt>D</dt><dd>Is it true one quiz makes me a failure? Where is the evidence I must always get high grades? Does failing once mean I’m stupid forever?</dd></div><div><dt>E (rational)</dt><dd>“I prefer high grades, but I don’t must.” “One low score doesn’t define my intelligence.” “I can learn from this and do better.”</dd></div></dl></section>
+
+<section class="lesson" id="s3" style="--k:var(--c3)" data-t="3 · REBT process"><div class="lh"><div class="num">3</div><div><h2>REBT therapy process</h2><p>Goals, therapist’s role, client’s experience, relationship</p></div></div>
+<h3>Therapeutic goals</h3>
+<ul class="b"><li>Minimize emotional disturbance and self-defeating behavior; build a realistic, workable, compassionate philosophy of life.</li><li>Therapist and client choose realistic, life-enhancing goals and tell realistic from unrealistic, self-defeating from life-enhancing.</li><li>Promote three unconditional acceptances: <b>USA</b> (self), <b>UOA</b> (other people), <b>ULA</b> (life). Accepting oneself makes it easier to accept others and life’s challenges.</li><li>Similar to mindfulness and acceptance-based approaches: accept life’s inevitable pain without anger or self-pity.</li></ul>
+<h3>Therapist’s function (four steps)</h3>
+<ol class="b"><li><b>Reveal irrational beliefs:</b> show how clients internalized “musts,” “shoulds,” “oughts” and replace demands with preferences.</li><li><b>Show how clients maintain the disturbance:</b> they re-indoctrinate themselves; stress personal responsibility.</li><li><b>Help change thinking:</b> reduce the frequency of irrational thoughts; change is possible with consistent effort.</li><li><b>Promote a rational philosophy of life:</b> address core beliefs, not only symptoms, substituting rational for irrational beliefs and healthy for self-defeating behaviors.</li></ol>
+<p>Additional roles: model REBT (especially UOA), build rapport, prevent dependency by fostering self-sufficiency, and tailor style and tone to each client.</p>
+<h3>Client’s experience and the relationship</h3>
+<dl><div><dt>Client’s experience</dt><dd>Present-focused; little exploration of childhood or dreams unless helpful. Transference is not encouraged and is confronted if it shows unhealthy approval-seeking. Cognitive, emotive or behavioral homework is checked each session; clients end with a plan to prevent relapse.</dd></div><div><dt>Relationship</dt><dd>A warm relationship is not required but can help; at minimum, respect and acceptance. Therapists model unconditional acceptance and “demystify” therapy. Insight alone is insufficient: action and skills practice are needed. Both parties are imperfect but capable learners.</dd></div></dl></section>
+
+<section class="lesson" id="s4" style="--k:var(--c4)" data-t="4 · REBT techniques"><div class="lh"><div class="num">4</div><div><h2>REBT techniques</h2><p>Cognitive, emotive and behavioral methods</p></div></div>
+<h3>Cognitive methods</h3>
+<div class="tw"><table><thead><tr><th>Method</th><th>Key points</th></tr></thead><tbody>
+<tr><td>Disputing irrational beliefs</td><td>Most common method. Challenge musts, shoulds, oughts. Sample: “Why must people treat me fairly?” “If I fail, does that make me a flop?” “Is it awful or just inconvenient?”</td></tr>
+<tr><td>Cognitive homework</td><td>Lists of problems and irrational beliefs, tracking absolutistic thinking, REBT Self-Help Forms, risk-taking tasks (e.g., acting on stage).</td></tr>
+<tr><td>Bibliotherapy</td><td>REBT/CBT self-help books; cost-effective and evidence-based, useful for depression and anxiety.</td></tr>
+<tr><td>Changing one’s language</td><td>Replace “awful,” “terrible,” “must” with preferences and realistic words like “inconvenient”.</td></tr>
+<tr><td>Psychoeducational methods</td><td>Books, articles, videos teach how problems develop and how treatment proceeds; clients cooperate more when they understand why.</td></tr></tbody></table></div>
+<h3>Emotive techniques</h3>
+<dl><div><dt>Rational emotive imagery (REI)</dt><dd>Imagine the worst scenario, feel the disturbing emotion, then practice generating a healthy emotion; repeated use reduces reactivity.</dd></div><div><dt>Humor</dt><dd>Counters taking oneself too seriously; laugh at self-defeating thinking, not at oneself as a person.</dd></div><div><dt>Role playing</dt><dd>Combines emotive, cognitive and behavioral parts; e.g., rehearsing a grad-school interview to challenge “I must be accepted or I’m stupid.”</dd></div><div><dt>Shame-attacking exercises</dt><dd>Reduce shame and fear of disapproval with safe, legal acts (loud clothes, singing in public, a silly question); clients learn disapproval is not catastrophic.</dd></div></dl>
+<h3>Behavioral techniques</h3>
+<p>Operant conditioning, self-management, systematic desensitization (gradual exposure with relaxation), relaxation techniques, modeling, and <b>behavioral homework</b> in real life (in vivo desensitization, live exposure), recorded and analyzed.</p></section>
+
+<section class="lesson" id="s5" style="--k:var(--c5)" data-t="5 · Beck’s CT"><div class="lh"><div class="num">5</div><div><h2>Aaron Beck’s Cognitive Therapy</h2><p>Foundations, scope, cognitive triad, comparison with REBT</p></div></div>
+<h3>Introduction</h3>
+<ul class="b"><li>Developed by <b>Aaron T. Beck</b> around the same time as REBT, with neither knowing of the other’s work.</li><li>REBT is built on philosophical principles; <b>CT is grounded in empirical research</b>. CT is educational, preventative and uses specific methods for specific disorders.</li><li>Created as an evidence-based treatment for depression; strong evidence also for panic, social anxiety and phobias, PTSD, psychotic disorders, body dysmorphic disorder, eating disorders, insomnia, anger, stress, chronic pain and health-related distress.</li></ul>
+<h3>Negative cognitive triad</h3>
+<div class="big"><small>Depression</small>Negative view of the <b>self</b> (self-criticism), of the <b>world</b> (pessimism) and of the <b>future</b> (hopelessness). These maintain depression, even if they were not its original cause.</div>
+<h3>Comparison and core assumptions</h3>
+<ul class="b"><li>CT, REBT and behavior therapy are active, directive, structured, time-limited, present-focused, problem-oriented, collaborative and empirical, with homework.</li><li>CT differs from behavior therapy by emphasizing meaning-making and cognition, and from REBT by less philosophical teaching and more empirical testing and client discovery.</li><li><b>Three core assumptions:</b> thoughts are accessible to introspection; beliefs carry personal meaning; clients can discover these meanings themselves rather than having them imposed.</li><li><b>Protocol-based practice:</b> Beck wrote specific protocols for each disorder, unlike Ellis’s broad strategies. Many practitioners now describe their work as CBT, using evidence-based techniques regardless of origin.</li></ul></section>
+
+<section class="lesson" id="s6" style="--k:var(--c1)" data-t="6 · Beck’s model"><div class="lh"><div class="num">6</div><div><h2>Beck’s generic cognitive model</h2><p>Five principles and the cognitive distortions</p></div></div>
+<h3>Five principles</h3>
+<ol class="b"><li><b>Distress is exaggerated normal functioning:</b> worry, withdrawal and avoidance become disordered when too frequent, intense or disproportionate (occasional worry is normal; worry most of the time suggests generalized anxiety disorder).</li><li><b>Faulty information processing</b> causes exaggerated responses: distorted thinking gives distorted emotions and problem behaviors.</li><li><b>Beliefs determine the type of distress:</b> a depressed student holds self-critical, hopeless beliefs (“I’m a failure”); an anxious student holds threat-focused beliefs (“People will think less of me”) with low coping expectations.</li><li><b>Changing beliefs changes emotions and behavior:</b> “Rejection doesn’t mean failure.” “Some may judge me, but people who matter will understand.”</li><li><b>Without belief change, problems may return</b> under future stress. CT and CBT show the lowest relapse rates for depression and anxiety, likely because they create enduring belief change.</li></ol>
+<h3>Common cognitive distortions</h3>
+<div class="tw"><table><thead><tr><th>Distortion</th><th>Meaning and example</th></tr></thead><tbody>
+<tr><td>Arbitrary inference</td><td>Conclusion without evidence, including catastrophizing: “I fooled everyone; now they’ll realize I’m incompetent.”</td></tr>
+<tr><td>Selective abstraction</td><td>Focusing on one negative detail and ignoring the bigger picture: judging worth only by mistakes.</td></tr>
+<tr><td>Overgeneralization</td><td>Sweeping conclusion from one event: “I struggled with one adolescent client, so I can’t help any adolescents.”</td></tr>
+<tr><td>Magnification and minimization</td><td>Exaggerating or downplaying significance: a minor error could harm a client.</td></tr>
+<tr><td>Personalization</td><td>Assuming external events relate to oneself without evidence: a client did not return because you “did terribly.”</td></tr>
+<tr><td>Labeling and mislabeling</td><td>Defining oneself by past mistakes: “I’m worthless; I should give up my license.”</td></tr>
+<tr><td>Dichotomous thinking</td><td>All-good or all-bad: “If I’m not perfect, I’m a total failure.”</td></tr></tbody></table></div></section>
+
+<section class="lesson" id="fcs" style="--k:var(--c2)" data-t="⚡ · Flashcards"><div class="lh"><div class="num">⚡</div><div><h2>25 flashcards</h2><p>Click the card or press Space to flip; ← → to move</p></div></div>
+<h3>Flashcard deck</h3>
+<div class="fx"><span id="cnt"></span><button id="sh">Shuffle</button><button id="ag">Review “again” only</button></div>
+<div class="scene"><button id="card" aria-label="Flip card"><div class="fc ft"><small id="st"></small><span id="qq"></span></div><div class="fc bk"><small>Answer</small><span id="aa"></span></div></button></div>
+<div class="fn"><button id="pv">← Prev</button><button class="no" id="no">Again</button><button class="yes" id="ye">Got it</button><button id="nx">Next →</button></div>
+<p id="sc" style="text-align:center;color:var(--mut);font-size:.88rem"></p></section>
+</main></div>
+<button id="tg">☰ Topics</button>
+<footer>Study aid built from Lesson 8: Cognitive Behavior Therapy (Mr. Symon M. Carpiso). Verify details against your own handout.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=`Where does emotional disturbance come from in REBT?|Irrational beliefs learned in childhood, then re-created and reinforced throughout life.
+Why do self-defeating beliefs persist?|Autosuggestion and self-repetition; our own ongoing reinforcement maintains them more than others’ influence.
+What do humans turn preferences into?|Rigid “shoulds,” “musts” and “oughts”: dogmatic demands that disrupt emotions and behavior.
+Ellis’s three irrational musts?|I must do well and be approved; others must treat me fairly; the world must be comfortable and just.
+A in the ABC model?|Activating event: an adversity or one’s interpretation of it; it does not directly cause emotional consequences.
+B in the ABC model?|Beliefs, evaluations or interpretations of A; they largely create C.
+C in the ABC model?|Consequences: emotional and behavioral reactions, healthy or unhealthy.
+Core principle of the ABC framework?|People create their own disturbance through irrational beliefs; change happens when we change B, not A.
+Three steps of disputing (D)?|Detecting irrational beliefs, debating them with logic and evidence, and discriminating rational from irrational beliefs.
+Common irrational beliefs to dispute?|Absolutistic shoulds and musts, awfulizing and self-downing.
+E in REBT?|New effective philosophy: rational beliefs replace irrational ones, giving healthier emotions and behaviors, reinforced by homework.
+Rational replacement in the quiz example?|“I prefer to get high grades, but I don’t must”; “One low score doesn’t define my intelligence.”
+Therapeutic goals of REBT?|Minimize disturbance and self-defeating behavior; build a realistic, workable, compassionate philosophy of life.
+Three unconditional acceptances?|USA (self), UOA (other people), ULA (life).
+Therapist’s four-step function in REBT?|Reveal irrational beliefs; show how clients maintain disturbance; help change thinking; promote a rational philosophy of life.
+Client’s experience in REBT?|Present-focused, little childhood or dream work, transference confronted, homework checked each session, relapse-prevention plan at the end.
+Therapist–client relationship in REBT?|Warmth helps but is not required; minimum is respect and acceptance; the therapist models unconditional acceptance; insight alone is not enough.
+Most common cognitive method in REBT?|Disputing irrational beliefs.
+Bibliotherapy and changing language?|Bibliotherapy: self-help books, cost-effective, for depression and anxiety. Language: swap “awful” and “must” for preferences like “inconvenient”.
+Emotive techniques in REBT?|Rational emotive imagery, humor, role playing, shame-attacking exercises.
+Shame-attacking exercises?|Safe, legal “embarrassing” acts (loud clothes, singing in public, silly question) showing disapproval is not catastrophic.
+Who developed Cognitive Therapy, and how does it differ from REBT?|Aaron T. Beck, independently of Ellis; CT is grounded in empirical research and client discovery, REBT in philosophical principles.
+Negative cognitive triad?|Negative view of the self, the world and the future.
+Beck’s cognitive distortions?|Arbitrary inference, selective abstraction, overgeneralization, magnification and minimization, personalization, labeling, dichotomous thinking.
+Beck’s generic cognitive model in brief?|Distress is exaggerated normal functioning; faulty processing; beliefs determine the distress type; changing beliefs changes emotions; without belief change problems return (CT and CBT have the lowest relapse rates).`.split('\n').map(l=>l.split('|'));
+let ord=D.map((_,i)=>i),i=0,known={};
+const draw=()=>{const c=D[ord[i]];$('#card').classList.remove('f');$('#qq').textContent=c[0];$('#aa').textContent=c[1];$('#cnt').textContent='Card '+(i+1)+' of '+ord.length;$('#st').textContent=known[ord[i]]==1?'Got it':known[ord[i]]==2?'Again':'';
+$('#sc').textContent='Got it: '+Object.values(known).filter(v=>v==1).length+' · Again: '+Object.values(known).filter(v=>v==2).length+' · Total: '+D.length};
+const mv=d=>{i=(i+d+ord.length)%ord.length;draw()},mark=v=>{known[ord[i]]=v;mv(1)};
+$('#card').onclick=()=>$('#card').classList.toggle('f');$('#nx').onclick=()=>mv(1);$('#pv').onclick=()=>mv(-1);$('#ye').onclick=()=>mark(1);$('#no').onclick=()=>mark(2);
+$('#sh').onclick=()=>{ord=D.map((_,k)=>k);for(let n=ord.length-1;n>0;n--){const j=Math.random()*(n+1)|0;[ord[n],ord[j]]=[ord[j],ord[n]]}i=0;$('#ag').classList.remove('on');draw()};
+$('#ag').onclick=()=>{const on=$('#ag').classList.toggle('on');ord=on?D.map((_,k)=>k).filter(k=>known[k]==2):D.map((_,k)=>k);if(!ord.length){$('#ag').classList.remove('on');ord=D.map((_,k)=>k)}i=0;draw()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1);if(e.key===' '&&e.target.id!=='card'){e.preventDefault();$('#card').classList.toggle('f')}});
+draw();
+const tree=$('#tree'),gs=[];
+$$('section.lesson').forEach(s=>{const g=document.createElement('div');g.className='g';g.setAttribute('style',s.getAttribute('style'));const b=document.createElement('button');b.innerHTML='<i></i>'+s.dataset.t.split(' · ')[1];const ul=document.createElement('ul');g.append(b,ul);tree.append(g);b.onclick=()=>g.classList.toggle('open');
+$$('#'+s.id+' h3').forEach((h,n)=>{h.id=s.id+'-'+n;const li=document.createElement('li');li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';ul.append(li);gs.push({a:li.firstChild,h,g})})});
+gs[0].g.classList.add('open');
+const spy=()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';let on=null;for(const x of gs){if(x.h.getBoundingClientRect().top<160)on=x;else break}
+if(on){gs.forEach(x=>x.a.classList.toggle('on',x===on));if(!$('#q').value)$$('.g').forEach(g=>g.classList.toggle('open',g===on.g))}};addEventListener('scroll',spy,{passive:true});spy();
+$('#q').oninput=e=>{const v=e.target.value.toLowerCase().trim();$$('.g').forEach(g=>{let hit=0;g.querySelectorAll('li').forEach(li=>{const x=gs.find(o=>o.a===li.firstChild);const m=!v||li.textContent.toLowerCase().includes(v)||x.h.parentElement.textContent.toLowerCase().includes(v);li.classList.toggle('hide',!m);if(m)hit=1});g.classList.toggle('hide',!hit);if(v&&hit)g.classList.add('open')})};
+$('#tb').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+$('#tg').onclick=()=>$('#side').classList.add('open');
+$('#side').onclick=e=>{if(e.target.closest('a'))$('#side').classList.remove('open')};
+document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target)&&e.target.id!=='tg')s.classList.remove('open')});
+</script></body></html>
