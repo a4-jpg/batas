@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestalt Therapy Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1f4;--pane:#fefcfe;--ink:#231a2b;--mut:#645a6e;--line:#e0d8e3;--soft:#ece5ef;--hl:#e0a526;--onk:#fff;--c1:#7a3b8a;--c2:#b8541f;--c3:#2a7a6b;--c4:#1f3f77;--c5:#8a6d0b;--sea:#231033}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#120d16;--pane:#1b1421;--ink:#f1eaf5;--mut:#b0a3ba;--line:#33263c;--soft:#261c2e;--onk:#120d16;--c1:#d9a3ea;--c2:#ffad7a;--c3:#6fd1b8;--c4:#7fa6ee;--c5:#e8c75a;--sea:#0a0610}}
+:root[data-theme=dark]{--bg:#120d16;--pane:#1b1421;--ink:#f1eaf5;--mut:#b0a3ba;--line:#33263c;--soft:#261c2e;--onk:#120d16;--c1:#d9a3ea;--c2:#ffad7a;--c3:#6fd1b8;--c4:#7fa6ee;--c5:#e8c75a;--sea:#0a0610}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hl);z-index:80}
+.hero{background:var(--sea);color:#e6ecf8;padding:48px 6vw 70px}.hero div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:0 0 14px}.hero p{max-width:62ch;margin:0;color:#aab8d6}
+.tiles{max-width:1240px;margin:-34px auto 0;padding:0 6vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:relative}
+.tile{text-decoration:none;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:11px 14px}
+.tile b{display:block;font-size:.76rem;color:var(--k)}.tile span{font:700 1rem/1.2 "Bricolage Grotesque"}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:30px;max-width:1240px;margin:auto;padding:36px 6vw 70px}
+aside{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:13px}
+aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;margin-bottom:8px}
+.g>button{all:unset;width:100%;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:9px;font-weight:700;font-size:.92rem}
+.g>button:hover{background:var(--soft)}.g>button i{width:11px;height:11px;border-radius:3px;background:var(--k)}
+.g ul{list-style:none;margin:0 0 6px 14px;padding:0 0 0 9px;border-left:2px solid var(--line);display:none}.g.open ul{display:block}
+.g li a{display:block;padding:4px 8px;border-radius:7px;color:var(--mut);text-decoration:none;font-size:.86rem;line-height:1.35}
+.g li a:hover,.g li a.on{color:var(--ink);background:var(--soft)}.g li a.on{font-weight:700;box-shadow:inset 3px 0 var(--k)}.hide{display:none!important}
+#tb{all:unset;cursor:pointer;margin-top:8px;font-size:.78rem;color:var(--mut);padding:5px 10px;border:1px solid var(--line);border-radius:8px}#tg{display:none}
+main{min-width:0}section.lesson{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,4vw,42px) 28px;margin-bottom:30px;overflow:hidden}
+.lh{margin:0 calc(-1*clamp(16px,4vw,42px)) 18px;padding:26px clamp(16px,4vw,42px) 20px;background:var(--k);color:var(--onk);display:flex;gap:16px;align-items:center}
+.lh .num{font:800 clamp(3rem,8vw,5rem)/.8 "Bricolage Grotesque";opacity:.9}.lh h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.08}.lh p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+h3{font-size:1.4rem;margin:30px 0 9px;line-height:1.15}
+.big{background:var(--soft);border-left:5px solid var(--hl);padding:12px 17px;border-radius:0 12px 12px 0;margin:14px 0;font-weight:600}
+.big small{display:block;font:700 .7rem Figtree;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;margin:0}
+dl div{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--bg)}dt{font-weight:700;color:var(--k)}dd{margin:2px 0 0;font-size:.94rem;line-height:1.5}
+ul.b,ol.b{padding-left:1.2em;margin:.4em 0}li{margin:.2em 0}
+.tw{overflow-x:auto;margin:13px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.92rem;line-height:1.45}
+th{background:var(--k);color:var(--onk);text-align:left;font:700 .8rem Figtree;letter-spacing:.05em;text-transform:uppercase}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:700;font-size:.86rem}.flow span{background:var(--k);color:var(--onk);padding:5px 12px;border-radius:8px}
+.note{font-size:.88rem;color:var(--ink);border:1px dashed var(--c5);border-radius:10px;padding:9px 14px;margin:14px 0;background:var(--bg)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:600;font-size:.88rem;color:var(--mut)}.fx button,.fn button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:.86rem}
+.fx button.on{background:var(--k);border-color:var(--k);color:var(--onk)}
+.scene{perspective:1400px}#card{all:unset;display:block;width:100%;cursor:pointer;position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .5s}#card.f{transform:rotateY(180deg)}
+#card .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+#card .ft{background:var(--soft);border:2px solid var(--line);font:700 clamp(1.3rem,3vw,2rem)/1.25 "Bricolage Grotesque"}
+#card .bk{background:var(--k);color:var(--onk);transform:rotateY(180deg);font:500 clamp(1rem,2vw,1.25rem)/1.6 Figtree}
+#card small{font:700 .72rem Figtree;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.fn{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.fn .no{border-color:var(--c5);color:var(--c5)}.fn .yes{border-color:var(--c3);color:var(--c3)}
+button:focus-visible,a:focus-visible,input:focus-visible,#card:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+footer{text-align:center;color:var(--mut);padding:0 6vw 60px;font-size:.88rem}
+@media(max-width:900px){.wrap{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);max-height:none;border-radius:0 14px 14px 0;z-index:70;transform:translateX(-105%);transition:.25s}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#tg{display:block;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--hl);color:#241a00;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div id="bar"></div>
+<div class="hero"><div><h1>Gestalt Therapy</h1><p>Founders and roots, human nature, awareness and contact, contact boundary disturbances, unfinished business, the paradoxical theory of change, the therapist’s role, techniques, strengths and cautions. Then drill 25 flashcards.</p></div></div>
+<nav class="tiles">
+<a class="tile" href="#s1" style="--k:var(--c1)"><b>1</b><span>What is Gestalt?</span></a>
+<a class="tile" href="#s2" style="--k:var(--c2)"><b>2</b><span>Key concepts</span></a>
+<a class="tile" href="#s3" style="--k:var(--c3)"><b>3</b><span>Therapist &amp; client</span></a>
+<a class="tile" href="#s4" style="--k:var(--c4)"><b>4</b><span>Techniques</span></a>
+<a class="tile" href="#s5" style="--k:var(--c5)"><b>5</b><span>Strengths &amp; cautions</span></a>
+<a class="tile" href="#fcs" style="--k:var(--c1)"><b>⚡</b><span>25 flashcards</span></a></nav>
+<div class="wrap">
+<aside id="side"><input id="q" type="search" placeholder="Search topics…"><div id="tree"></div><button id="tb">Dark / light</button></aside>
+<main>
+
+<section class="lesson" id="s1" style="--k:var(--c1)" data-t="1 · What is Gestalt?"><div class="lh"><div class="num">1</div><div><h2>What is Gestalt therapy?</h2><p>Founders, roots and view of human nature</p></div></div>
+<h3>Overview</h3>
+<div class="big"><small>Gestalt therapy</small>Founded by <b>Fritz and Laura Perls</b> and expanded by <b>Miriam and Erving Polster</b>. It is experiential, process-oriented and integrative, and emphasizes <b>awareness, choice and the here-and-now</b>. It is not technique-driven; it is grounded in the relationship.</div>
+<h3>Historical roots</h3>
+<p>A reaction against psychoanalysis, influenced by <b>phenomenology, existentialism, field theory and humanistic psychology</b>. It emphasizes holism and authenticity.</p>
+<h3>Human nature</h3>
+<dl><div><dt>Self-regulation</dt><dd>People are capable of regulating themselves.</dd></div><div><dt>Wholeness</dt><dd>Driven toward wholeness and integration.</dd></div><div><dt>Field</dt><dd>Influenced by the field or environment.</dd></div><div><dt>Responsibility</dt><dd>Responsible for their choices.</dd></div></dl></section>
+
+<section class="lesson" id="s2" style="--k:var(--c2)" data-t="2 · Key concepts"><div class="lh"><div class="num">2</div><div><h2>Key concepts</h2><p>Here-and-now, awareness, contact, unfinished business, change</p></div></div>
+<h3>Here-and-now and awareness</h3>
+<p>Gestalt focuses on present experience and on how clients interrupt or avoid awareness. A central question: <b>“What are you aware of right now?”</b></p>
+<div class="flow"><span>Awareness</span><span>Choice</span><span>Change</span></div>
+<p>Awareness involves sensing, feeling, thinking, decision-making and acting. The core belief is <b>awareness → choice → change</b>.</p>
+<h3>Contact and contact boundary disturbances</h3>
+<p><b>Healthy contact</b> means engaging with the environment, managing boundaries and being fully present. Disturbances of contact are explored in therapy.</p>
+<div class="tw"><table><thead><tr><th>Disturbance</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Introjection</td><td>Swallowing others’ beliefs</td></tr>
+<tr><td>Projection</td><td>Attributing one’s own feelings to others</td></tr>
+<tr><td>Retroflection</td><td>Doing to oneself what one wants to do to others</td></tr>
+<tr><td>Deflection</td><td>Avoiding direct contact</td></tr>
+<tr><td>Confluence</td><td>Blurring boundaries</td></tr></tbody></table></div>
+<h3>Unfinished business and “now” vs. “about”</h3>
+<dl><div><dt>Unfinished business</dt><dd>Unexpressed emotions (resentment, anger, grief, guilt) and unmet needs lingering from the past; appears as physical tension or blocked energy. Goal: bring the unfinished into the “now”.</dd></div><div><dt>“Now” vs. “about”</dt><dd>Perls distinguished talking <i>about</i> feelings from <i>experiencing</i> them. Therapists redirect clients to present-moment processing.</dd></div></dl>
+<h3>Paradoxical theory of change</h3>
+<div class="big"><small>Perls</small>“Change occurs when one becomes what one is, not when one tries to be what one is not.” Gestalt change comes from awareness, not forcing.</div></section>
+
+<section class="lesson" id="s3" style="--k:var(--c3)" data-t="3 · Therapist & client"><div class="lh"><div class="num">3</div><div><h2>Therapist &amp; client</h2><p>Roles, client experience, experiments vs. exercises</p></div></div>
+<h3>Roles</h3>
+<dl><div><dt>Therapist</dt><dd>Emotionally present, authentic and transparent, actively engaged, facilitator of experiments. <b>Not</b> an interpreter, a rescuer or an advice-giver.</dd></div><div><dt>Client</dt><dd>Explores here-and-now experience, increases awareness of choices, experiments with new behaviors and takes responsibility.</dd></div></dl>
+<h3>Experiments vs. exercises</h3>
+<div class="tw"><table><thead><tr><th></th><th>Experiments</th><th>Exercises</th></tr></thead><tbody>
+<tr><td>Nature</td><td>Spontaneous, tailored, co-created</td><td>Pre-planned activities (e.g., empty chair)</td></tr>
+<tr><td>Source</td><td>Emerge from the client’s process</td><td>Set by the therapist in advance</td></tr>
+<tr><td>Preference</td><td>Preferred in Gestalt</td><td>Used less</td></tr></tbody></table></div></section>
+
+<section class="lesson" id="s4" style="--k:var(--c4)" data-t="4 · Techniques"><div class="lh"><div class="num">4</div><div><h2>Techniques</h2><p>Empty chair, topdog and underdog, body awareness, dreams</p></div></div>
+<h3>Common techniques</h3>
+<div class="flow"><span>Empty-chair dialogue</span><span>Role reversal</span><span>Internal dialogue work</span><span>Staying with the feeling</span><span>Exaggeration</span><span>Rehearsal exercise</span><span>Making the rounds (group)</span><span>Dream work</span></div>
+<dl><div><dt>Empty chair</dt><dd>Resolves internal conflicts, works through unfinished business and raises awareness of internal dialogues; the therapist guides the client to speak to parts of themselves.</dd></div><div><dt>Topdog vs. underdog</dt><dd>Topdog: shoulds, rules, perfectionism. Underdog: resistance, avoidance. Goal: <b>integration, not elimination</b>.</dd></div><div><dt>Body awareness</dt><dd>Attend to posture, tension, breath, movement and voice quality, because the body gives direct access to awareness.</dd></div><div><dt>Dreams</dt><dd>Seen as projections of the client’s parts; clients act out elements of the dream. Goal: integration (the slide’s sentence is cut off after “not”).</dd></div></dl></section>
+
+<section class="lesson" id="s5" style="--k:var(--c5)" data-t="5 · Strengths & cautions"><div class="lh"><div class="num">5</div><div><h2>Strengths, limitations &amp; cautions</h2><p>When Gestalt works and when to be careful</p></div></div>
+<h3>Strengths and limitations</h3>
+<div class="tw"><table><thead><tr><th>Strengths</th><th>Limitations</th></tr></thead><tbody>
+<tr><td>Emphasizes direct experience</td><td>Not ideal for clients uncomfortable with emotional expression</td></tr>
+<tr><td>Focus on responsibility and autonomy</td><td>Techniques can be misused without proper training</td></tr>
+<tr><td>Flexible, creative, experiential</td><td>Can be intense or confrontational</td></tr>
+<tr><td>Useful for affectively flat or “stuck” clients</td><td>Requires maturity and self-awareness from the therapist</td></tr></tbody></table></div>
+<h3>When not to use Gestalt</h3>
+<p>Use caution with clients who have difficulty containing affect, are highly anxious, have active psychosis, have limited cognitive insight capacity, or feel unsafe with emotional confrontation.</p></section>
+
+<section class="lesson" id="fcs" style="--k:var(--c1)" data-t="⚡ · Flashcards"><div class="lh"><div class="num">⚡</div><div><h2>25 flashcards</h2><p>Click the card or press Space to flip; ← → to move</p></div></div>
+<h3>Flashcard deck</h3>
+<div class="fx"><span id="cnt"></span><button id="sh">Shuffle</button><button id="ag">Review “again” only</button></div>
+<div class="scene"><button id="card" aria-label="Flip card"><div class="fc ft"><small id="st"></small><span id="qq"></span></div><div class="fc bk"><small>Answer</small><span id="aa"></span></div></button></div>
+<div class="fn"><button id="pv">← Prev</button><button class="no" id="no">Again</button><button class="yes" id="ye">Got it</button><button id="nx">Next →</button></div>
+<p id="sc" style="text-align:center;color:var(--mut);font-size:.88rem"></p></section>
+</main></div>
+<button id="tg">☰ Topics</button>
+<footer>Study aid built from Lesson 6: Gestalt Therapy (Mr. Symon M. Carpiso). Verify details against your own handout.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=`Who founded Gestalt therapy?|Fritz and Laura Perls.
+Who expanded Gestalt therapy?|Miriam and Erving Polster.
+Three descriptors of Gestalt therapy?|Experiential, process-oriented, integrative.
+What does Gestalt emphasize?|Awareness, choice and the here-and-now.
+Body awareness techniques?|Attend to posture, tension, breath, movement and voice quality; the body gives direct access to awareness.
+Gestalt began as a reaction against?|Psychoanalysis.
+Influences on Gestalt?|Phenomenology, existentialism, field theory, humanistic psychology.
+Gestalt view of people?|Capable of self-regulation, driven toward wholeness and integration, influenced by the field, responsible for choices.
+Key here-and-now question?|“What are you aware of right now?” The focus is present experience and how clients interrupt or avoid awareness.
+What does awareness involve?|Sensing, feeling, thinking, decision-making and acting.
+Core belief chain of Gestalt?|Awareness → Choice → Change.
+Healthy contact?|Engaging with the environment, managing boundaries and being fully present.
+Five contact boundary disturbances?|Introjection, projection, retroflection, deflection, confluence.
+Introjection?|Swallowing others’ beliefs.
+Projection?|Attributing one’s own feelings to others.
+Retroflection?|Doing to oneself what one wants to do to others.
+Deflection vs. confluence?|Deflection: avoiding direct contact. Confluence: blurring boundaries.
+Unfinished business?|Unexpressed emotions (resentment, anger, grief, guilt) and unmet needs from the past, shown as tension or blocked energy; goal is to bring it into the “now”.
+“Now” vs. “about” (Perls)?|Experiencing feelings in the present, rather than talking about them.
+Paradoxical theory of change?|Change occurs when one becomes what one is, not when one tries to be what one is not; it comes from awareness, not forcing.
+Therapist’s role?|Emotionally present, authentic, transparent, engaged, a facilitator of experiments; not an interpreter, rescuer or advice-giver.
+Experiments vs. exercises?|Experiments are spontaneous, tailored and co-created (preferred). Exercises are pre-planned, such as the empty chair.
+Empty-chair technique?|Resolves internal conflicts and unfinished business, and raises awareness of internal dialogues by speaking to parts of the self.
+Topdog vs. underdog?|Topdog: shoulds, rules, perfectionism. Underdog: resistance, avoidance. Goal: integration, not elimination.
+Limitations and cautions?|Not ideal for those uncomfortable with emotion; misuse without training; can be intense. Caution with clients who cannot contain affect, are highly anxious, psychotic, low in insight, or unsafe with confrontation.`.split('\n').map(l=>l.split('|'));
+let ord=D.map((_,i)=>i),i=0,known={};
+const draw=()=>{const c=D[ord[i]];$('#card').classList.remove('f');$('#qq').textContent=c[0];$('#aa').textContent=c[1];$('#cnt').textContent='Card '+(i+1)+' of '+ord.length;$('#st').textContent=known[ord[i]]==1?'Got it':known[ord[i]]==2?'Again':'';
+$('#sc').textContent='Got it: '+Object.values(known).filter(v=>v==1).length+' · Again: '+Object.values(known).filter(v=>v==2).length+' · Total: '+D.length};
+const mv=d=>{i=(i+d+ord.length)%ord.length;draw()},mark=v=>{known[ord[i]]=v;mv(1)};
+$('#card').onclick=()=>$('#card').classList.toggle('f');$('#nx').onclick=()=>mv(1);$('#pv').onclick=()=>mv(-1);$('#ye').onclick=()=>mark(1);$('#no').onclick=()=>mark(2);
+$('#sh').onclick=()=>{ord=D.map((_,k)=>k);for(let n=ord.length-1;n>0;n--){const j=Math.random()*(n+1)|0;[ord[n],ord[j]]=[ord[j],ord[n]]}i=0;$('#ag').classList.remove('on');draw()};
+$('#ag').onclick=()=>{const on=$('#ag').classList.toggle('on');ord=on?D.map((_,k)=>k).filter(k=>known[k]==2):D.map((_,k)=>k);if(!ord.length){$('#ag').classList.remove('on');ord=D.map((_,k)=>k)}i=0;draw()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1);if(e.key===' '&&e.target.id!=='card'){e.preventDefault();$('#card').classList.toggle('f')}});
+draw();
+const tree=$('#tree'),gs=[];
+$$('section.lesson').forEach(s=>{const g=document.createElement('div');g.className='g';g.setAttribute('style',s.getAttribute('style'));const b=document.createElement('button');b.innerHTML='<i></i>'+s.dataset.t.split(' · ')[1];const ul=document.createElement('ul');g.append(b,ul);tree.append(g);b.onclick=()=>g.classList.toggle('open');
+$$('#'+s.id+' h3').forEach((h,n)=>{h.id=s.id+'-'+n;const li=document.createElement('li');li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';ul.append(li);gs.push({a:li.firstChild,h,g})})});
+gs[0].g.classList.add('open');
+const spy=()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';let on=null;for(const x of gs){if(x.h.getBoundingClientRect().top<160)on=x;else break}
+if(on){gs.forEach(x=>x.a.classList.toggle('on',x===on));if(!$('#q').value)$$('.g').forEach(g=>g.classList.toggle('open',g===on.g))}};addEventListener('scroll',spy,{passive:true});spy();
+$('#q').oninput=e=>{const v=e.target.value.toLowerCase().trim();$$('.g').forEach(g=>{let hit=0;g.querySelectorAll('li').forEach(li=>{const x=gs.find(o=>o.a===li.firstChild);const m=!v||li.textContent.toLowerCase().includes(v)||x.h.parentElement.textContent.toLowerCase().includes(v);li.classList.toggle('hide',!m);if(m)hit=1});g.classList.toggle('hide',!hit);if(v&&hit)g.classList.add('open')})};
+$('#tb').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+$('#tg').onclick=()=>$('#side').classList.add('open');
+$('#side').onclick=e=>{if(e.target.closest('a'))$('#side').classList.remove('open')};
+document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target)&&e.target.id!=='tg')s.classList.remove('open')});
+</script></body></html>
