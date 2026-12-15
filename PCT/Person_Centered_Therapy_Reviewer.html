@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Person-Centered Therapy Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f4f1;--pane:#fcfefb;--ink:#15262a;--mut:#58696b;--line:#d8e0dc;--soft:#e5eee9;--hl:#e0a526;--onk:#fff;--c1:#2a7a6b;--c2:#a8456b;--c3:#1f3f77;--c4:#8a5a12;--c5:#6b4a9a;--sea:#10302c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1513;--pane:#122220;--ink:#e9f3f0;--mut:#9bb2ac;--line:#233b37;--soft:#192e2b;--onk:#0b1513;--c1:#6fd1b8;--c2:#f29bbb;--c3:#7fa6ee;--c4:#e8bf5c;--c5:#c3a3f0;--sea:#06100e}}
+:root[data-theme=dark]{--bg:#0b1513;--pane:#122220;--ink:#e9f3f0;--mut:#9bb2ac;--line:#233b37;--soft:#192e2b;--onk:#0b1513;--c1:#6fd1b8;--c2:#f29bbb;--c3:#7fa6ee;--c4:#e8bf5c;--c5:#c3a3f0;--sea:#06100e}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--hl);z-index:80}
+.hero{background:var(--sea);color:#e6ecf8;padding:48px 6vw 70px}.hero div{max-width:1240px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:0 0 14px}.hero p{max-width:62ch;margin:0;color:#aab8d6}
+.tiles{max-width:1240px;margin:-34px auto 0;padding:0 6vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;position:relative}
+.tile{text-decoration:none;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:11px 14px}
+.tile b{display:block;font-size:.76rem;color:var(--k)}.tile span{font:700 1rem/1.2 "Bricolage Grotesque"}
+.wrap{display:grid;grid-template-columns:290px 1fr;gap:30px;max-width:1240px;margin:auto;padding:36px 6vw 70px}
+aside{position:sticky;top:14px;align-self:start;max-height:calc(100vh - 28px);overflow:auto;background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:13px}
+aside input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;margin-bottom:8px}
+.g>button{all:unset;width:100%;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:center;padding:8px 9px;border-radius:9px;font-weight:700;font-size:.92rem}
+.g>button:hover{background:var(--soft)}.g>button i{width:11px;height:11px;border-radius:3px;background:var(--k)}
+.g ul{list-style:none;margin:0 0 6px 14px;padding:0 0 0 9px;border-left:2px solid var(--line);display:none}.g.open ul{display:block}
+.g li a{display:block;padding:4px 8px;border-radius:7px;color:var(--mut);text-decoration:none;font-size:.86rem;line-height:1.35}
+.g li a:hover,.g li a.on{color:var(--ink);background:var(--soft)}.g li a.on{font-weight:700;box-shadow:inset 3px 0 var(--k)}.hide{display:none!important}
+#tb{all:unset;cursor:pointer;margin-top:8px;font-size:.78rem;color:var(--mut);padding:5px 10px;border:1px solid var(--line);border-radius:8px}#tg{display:none}
+main{min-width:0}section.lesson{background:var(--pane);border:1px solid var(--line);border-radius:18px;padding:0 clamp(16px,4vw,42px) 28px;margin-bottom:30px;overflow:hidden}
+.lh{margin:0 calc(-1*clamp(16px,4vw,42px)) 18px;padding:26px clamp(16px,4vw,42px) 20px;background:var(--k);color:var(--onk);display:flex;gap:16px;align-items:center}
+.lh .num{font:800 clamp(3rem,8vw,5rem)/.8 "Bricolage Grotesque";opacity:.9}.lh h2{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.08}.lh p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+h3{font-size:1.4rem;margin:30px 0 9px;line-height:1.15}
+.big{background:var(--soft);border-left:5px solid var(--hl);padding:12px 17px;border-radius:0 12px 12px 0;margin:14px 0;font-weight:600}
+.big small{display:block;font:700 .7rem Figtree;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;margin:0}
+dl div{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--bg)}dt{font-weight:700;color:var(--k)}dd{margin:2px 0 0;font-size:.94rem;line-height:1.5}
+ul.b,ol.b{padding-left:1.2em;margin:.4em 0}li{margin:.2em 0}
+.tw{overflow-x:auto;margin:13px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:500px;font-size:.92rem;line-height:1.45}
+th{background:var(--k);color:var(--onk);text-align:left;font:700 .8rem Figtree;letter-spacing:.05em;text-transform:uppercase}
+th,td{padding:9px 13px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:700}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-weight:700;font-size:.86rem}.flow span{background:var(--k);color:var(--onk);padding:5px 12px;border-radius:8px}
+.note{font-size:.88rem;color:var(--ink);border:1px dashed var(--c5);border-radius:10px;padding:9px 14px;margin:14px 0;background:var(--bg)}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:600;font-size:.88rem;color:var(--mut)}.fx button,.fn button{all:unset;cursor:pointer;padding:7px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:.86rem}
+.fx button.on{background:var(--k);border-color:var(--k);color:var(--onk)}
+.scene{perspective:1400px}#card{all:unset;display:block;width:100%;cursor:pointer;position:relative;min-height:290px;transform-style:preserve-3d;transition:transform .5s}#card.f{transform:rotateY(180deg)}
+#card .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:26px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto}
+#card .ft{background:var(--soft);border:2px solid var(--line);font:700 clamp(1.3rem,3vw,2rem)/1.25 "Bricolage Grotesque"}
+#card .bk{background:var(--k);color:var(--onk);transform:rotateY(180deg);font:500 clamp(1rem,2vw,1.25rem)/1.6 Figtree}
+#card small{font:700 .72rem Figtree;letter-spacing:.1em;text-transform:uppercase;opacity:.65;margin-bottom:10px}
+.fn{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}.fn .no{border-color:var(--c5);color:var(--c5)}.fn .yes{border-color:var(--c3);color:var(--c3)}
+button:focus-visible,a:focus-visible,input:focus-visible,#card:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+footer{text-align:center;color:var(--mut);padding:0 6vw 60px;font-size:.88rem}
+@media(max-width:900px){.wrap{display:block}aside{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);max-height:none;border-radius:0 14px 14px 0;z-index:70;transform:translateX(-105%);transition:.25s}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+#tg{display:block;position:fixed;right:16px;bottom:16px;z-index:60;background:var(--hl);color:#241a00;padding:12px 20px;border-radius:99px;font-weight:700;cursor:pointer}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+<div id="bar"></div>
+<div class="hero"><div><h1>Person-Centered Therapy</h1><p>Carl Rogers’s theory: core principles, human nature, key constructs, the goal of counseling, the three core conditions, intervention strategies and limitations. Then drill 25 flashcards.</p></div></div>
+<nav class="tiles">
+<a class="tile" href="#s1" style="--k:var(--c1)"><b>1</b><span>Core principles</span></a>
+<a class="tile" href="#s2" style="--k:var(--c2)"><b>2</b><span>Human nature</span></a>
+<a class="tile" href="#s3" style="--k:var(--c3)"><b>3</b><span>Constructs &amp; goal</span></a>
+<a class="tile" href="#s4" style="--k:var(--c4)"><b>4</b><span>Process of change</span></a>
+<a class="tile" href="#s5" style="--k:var(--c5)"><b>5</b><span>Interventions &amp; limits</span></a>
+<a class="tile" href="#fcs" style="--k:var(--c1)"><b>⚡</b><span>25 flashcards</span></a></nav>
+<div class="wrap">
+<aside id="side"><input id="q" type="search" placeholder="Search topics…"><div id="tree"></div><button id="tb">Dark / light</button></aside>
+<main>
+
+<section class="lesson" id="s1" style="--k:var(--c1)" data-t="1 · Core principles"><div class="lh"><div class="num">1</div><div><h2>Core principles</h2><p>Carl R. Rogers and the person-centered view</p></div></div>
+<h3>The theory in brief</h3>
+<div class="big"><small>Person-centered theory</small>Carl R. Rogers’s theory is highly influential in psychology, counseling, education and parenting. It marked a major departure from early 20th-century psychoanalytic and behavioral models.</div>
+<ul class="b"><li>Individuals are fully in charge of their lives and inherently motivated to improve themselves.</li><li>Responsibility for behavior and personal change belongs entirely to the individual.</li><li>Change does not rely primarily on counselors, parents or teachers; it occurs when <b>supportive conditions</b> are provided.</li><li>All individuals have inherent qualities that enable growth, so changing basic personality traits is unnecessary.</li><li>People see the world through their own unique <b>phenomenological</b> perspective.</li></ul>
+<h3>Self-actualization and criticism</h3>
+<dl><div><dt>Self-actualization</dt><dd>All individuals continually strive to be their best and most productive selves.</dd></div><div><dt>Criticism</dt><dd>People often act in ways harmful to themselves and others, challenging Rogers’s optimistic view.</dd></div><div><dt>Rogers’s reply</dt><dd>Harmful thoughts or behaviors are usually distortions from trying to meet others’ expectations, not authentic self-actualization.</dd></div><div><dt>The theory emphasizes</dt><dd>The origins of Rogers’s beliefs, the essential ingredients of the helping process, and the counselor’s role and methods.</dd></div></dl></section>
+
+<section class="lesson" id="s2" style="--k:var(--c2)" data-t="2 · Human nature"><div class="lh"><div class="num">2</div><div><h2>Human nature</h2><p>Five beliefs about people and how external factors interact</p></div></div>
+<h3>Positive view and five beliefs</h3>
+<p>The approach has confidence in each client’s ability to grow positively and direct their own development, unlike theories that see human nature as evil, negative or irrelevant. Clients therefore carry major responsibility for the direction, style and content of the helping relationship.</p>
+<ol class="b"><li>People are <b>trustworthy</b>.</li><li>People are innately motivated toward <b>self-actualization and health</b>.</li><li>People have <b>inner resources</b> to move themselves in positive directions.</li><li>People respond to their <b>uniquely perceived (phenomenological) world</b>.</li><li>These characteristics interact with external factors; supportive environments foster optimal development.</li></ol>
+<h3>Four ideas in detail</h3>
+<div class="tw"><table><thead><tr><th>Idea</th><th>Key points</th></tr></thead><tbody>
+<tr><td>People are trustworthy</td><td>Counselors must treat clients as trustworthy so clients can lead. Inappropriate actions occur when the <b>ideal self does not match the real self</b>; defensive thoughts and actions protect against seeing that gap. They are not inherently deceitful.</td></tr>
+<tr><td>Movement toward actualization</td><td>Humans strive to develop all abilities in ways that maintain or enhance the organism (Rogers, 1959). Encourages autonomy and moves people away from others’ conditions of worth; may outweigh socioeconomic status, hunger or danger.</td></tr>
+<tr><td>Inner resources</td><td>Counselors need confidence in clients’ ability to follow through, not only their motivation. People have more potential than they typically use; success lies in the journey, not only the goal.</td></tr>
+<tr><td>Individually perceived world</td><td>Each person perceives events differently, which explains conflicts between people, cultures and relationships. Counselors must know themselves, be genuine and use active empathy to meet multicultural competencies.</td></tr></tbody></table></div>
+<h3>External factors: two key concepts</h3>
+<dl><div><dt>Unconditional positive regard</dt><dd>Those who receive it trust themselves as positive people; it encourages self-examination, improvement and confidence in their own growth.</dd></div><div><dt>Conditions of worth</dt><dd>Love or approval is given only when others’ expectations are met, so people devalue their potential, rely on external validation and trust self-directed growth less.</dd></div></dl>
+<div class="note">Even infants make choices that promote growth and reject experiences harmful to them. Development suffers when a person learns that love depends on meeting expectations.</div></section>
+
+<section class="lesson" id="s3" style="--k:var(--c3)" data-t="3 · Constructs & goal"><div class="lh"><div class="num">3</div><div><h2>Major constructs &amp; goal</h2><p>Incongruence to congruence and the outcomes of counseling</p></div></div>
+<h3>Major constructs</h3>
+<div class="tw"><table><thead><tr><th>Construct</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>No two people see the world alike</td><td>Each client has a unique perspective; the counselor’s reality is not universal.</td></tr>
+<tr><td>Empathic understanding</td><td>Understand the client from the client’s point of view: set aside biases, grasp content and underlying feelings, and convey it. Supports cross-cultural counseling.</td></tr>
+<tr><td>People make simple mistakes in judgment</td><td>Ineffective choices come from conforming to others’ expectations (conditions of worth) instead of one’s own growth-oriented nature.</td></tr>
+<tr><td>Place confidence in the client</td><td>Trust the innate tendency toward growth even when mistakes occur; clients are capable, not deficit cases to be corrected.</td></tr>
+<tr><td>Perceived world may not match the world sought</td><td>Counseling often arises from this conflict. <b>Incongruence</b>: acting on others’ expectations, causing internal and relational conflict.</td></tr>
+<tr><td>Congruent individuals trust their worldview</td><td>They act effectively, learn from mistakes and keep self-confidence. Congruence reduces anxiety; incongruence is linked to higher anxiety.</td></tr></tbody></table></div>
+<h3>Goal of counseling</h3>
+<div class="big"><small>Core goal</small>Facilitate movement from <b>incongruence to congruence</b>, helping clients perceive and use their positive nature more accurately. The aim is increased congruence, not merely less anxiety.</div>
+<ul class="b"><li>Accept strengths and weaknesses as legitimate, evolving parts of the self.</li><li>Fewer distortions in worldview; better alignment of self-perception with how one deals with others.</li><li>More flexibility and creativity; freedom from stereotypes and imposed conditions of worth.</li><li>More confidence expressing feelings and exploring new aspects of life.</li><li>Empowerment to decide and overcome helplessness, benefiting oneself and others.</li></ul></section>
+
+<section class="lesson" id="s4" style="--k:var(--c4)" data-t="4 · Process of change"><div class="lh"><div class="num">4</div><div><h2>The process of change</h2><p>Three core conditions and the process of growth</p></div></div>
+<h3>Three core conditions</h3>
+<p>Change is guided by <b>genuineness</b>, <b>acceptance and caring</b>, and <b>empathic understanding</b> (Rogers, 1961; Joseph &amp; Murphy, 2012; Kirschenbaum, 2009).</p>
+<div class="tw"><table><thead><tr><th>Condition</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Genuineness</td><td>The counselor is real and authentic, with transparent feelings, thoughts and beliefs. Clients trust the relationship and open up; revealing fallibility shows that being genuine is safe.</td></tr>
+<tr><td>Acceptance and caring</td><td>Unconditional positive regard lowers anxiety about weaknesses and risks, so clients can discuss problem areas instead of hiding them. Creates a safe, valued, supported environment.</td></tr>
+<tr><td>Empathic understanding</td><td>Deeply understanding the client’s internal frame of reference and communicating it. Helps clients understand themselves and act positively; shared exploration builds self-recognition and self-acceptance.</td></tr></tbody></table></div>
+<h3>Process of growth</h3>
+<ul class="b"><li>Clients drop protective masks and see strengths and weaknesses as real and changeable.</li><li>They develop an <b>internal locus of control</b> instead of relying on others.</li><li>Accepting human fallibility fosters learning rather than perfectionism.</li><li>Confidence grows in evaluating themselves, deciding, changing and learning from errors; anxiety and dependence on outside guidance fall.</li><li>Their view of the world becomes more balanced: others’ views are integrated while their own comes first, giving more personal responsibility.</li></ul></section>
+
+<section class="lesson" id="s5" style="--k:var(--c5)" data-t="5 · Interventions & limits"><div class="lh"><div class="num">5</div><div><h2>Interventions &amp; limitations</h2><p>Traditional strategies and where the approach falls short</p></div></div>
+<h3>Traditional intervention strategies</h3>
+<dl><div><dt>Active listening</dt><dd>Face the client, keep eye contact, lean forward and use appropriate body language. Reflecting content and feelings clarifies misunderstandings and builds joint discovery.</dd></div><div><dt>Reflection of content and feelings</dt><dd>Reflect spoken words and underlying emotions; over time themes emerge. Acts like a mirror so clients can revise and expand self-perceptions.</dd></div><div><dt>Immediacy</dt><dd>Focus on the here-and-now between client and counselor, with immediate feedback on current thoughts, feelings and reactions; more valuable than distant past events.</dd></div><div><dt>Genuineness and self-disclosure</dt><dd>Know your own values, beliefs and biases and stay congruent. Disclosure should be ethical, relevant and supportive, never shifting focus to the counselor.</dd></div><div><dt>Personalized actions</dt><dd>Practice is flexible and unique to each pair. Humor, metaphor or interpretation are fine if the core conditions are kept (Rogers supported varied techniques).</dd></div><div><dt>Non-client-centered interventions</dt><dd>Avoid diagnostic labeling, rigid treatment plans and over-directing. Assessment is collaborative. New counselors may struggle because academic training favors questioning and analysis.</dd></div></dl>
+<h3>Limitations</h3>
+<div class="tw"><table><thead><tr><th>Limitation</th><th>Why</th></tr></thead><tbody>
+<tr><td>Apparent simplicity</td><td>Few straightforward concepts can cause overconfidence; relying on surface listening and reflecting becomes repetitive, nondirectional and ineffective.</td></tr>
+<tr><td>Complexity in practice</td><td>Counselors must track their own and the client’s changing phenomenological worlds, which demands high self-awareness.</td></tr>
+<tr><td>Limited guidance on confrontation</td><td>Appropriate confrontation is allowed, but there are few guidelines on when, where or how.</td></tr>
+<tr><td>High reliance on trust</td><td>Hard to keep strong confidence in clients with extreme negative behavior or histories (violent or criminal).</td></tr>
+<tr><td>No fallback techniques</td><td>Few structured activities if the counselor lacks knowledge, awareness or confidence; other theories give more tactical tools.</td></tr>
+<tr><td>Challenges for new practitioners</td><td>Pressure to “do the right thing” can interfere with genuineness; requires ongoing self-exploration and practice.</td></tr></tbody></table></div></section>
+
+<section class="lesson" id="fcs" style="--k:var(--c1)" data-t="⚡ · Flashcards"><div class="lh"><div class="num">⚡</div><div><h2>25 flashcards</h2><p>Click the card or press Space to flip; ← → to move</p></div></div>
+<h3>Flashcard deck</h3>
+<div class="fx"><span id="cnt"></span><button id="sh">Shuffle</button><button id="ag">Review “again” only</button></div>
+<div class="scene"><button id="card" aria-label="Flip card"><div class="fc ft"><small id="st"></small><span id="qq"></span></div><div class="fc bk"><small>Answer</small><span id="aa"></span></div></button></div>
+<div class="fn"><button id="pv">← Prev</button><button class="no" id="no">Again</button><button class="yes" id="ye">Got it</button><button id="nx">Next →</button></div>
+<p id="sc" style="text-align:center;color:var(--mut);font-size:.88rem"></p></section>
+</main></div>
+<button id="tg">☰ Topics</button>
+<footer>Study aid built from Lesson 5: Person-Centered Therapy (Mr. Symon M. Carpiso). Verify details against your own handout.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=`Who developed person-centered theory?|Carl R. Rogers; influential in psychology, counseling, education and parenting.
+What did the theory depart from?|Early 20th-century psychoanalytic and behavioral models.
+Who is responsible for behavior and change?|The individual; change occurs when supportive conditions are provided, not mainly through others.
+Phenomenological perspective?|People perceive the world through their own unique perspective.
+Self-actualization?|The continual striving to be one’s best and most productive self.
+Main criticism of Rogers’s optimism?|People often act in ways harmful to themselves and others.
+Rogers’s reply to that criticism?|Harmful thoughts and behaviors are usually distortions from trying to meet others’ expectations, not authentic self-actualization.
+Five beliefs about people?|Trustworthy; motivated toward self-actualization and health; have inner resources; respond to a uniquely perceived world; these interact with external factors.
+Why do inappropriate actions occur?|The ideal self does not match the real self; defensive thoughts and actions protect against seeing the gap.
+Actualization vs. outside forces?|The drive may be more influential than socioeconomic status, hunger or danger.
+Two principles of human potential?|People have more potential than they typically use; success lies in the journey, not only the goal.
+Unconditional positive regard?|Acceptance without conditions; recipients trust themselves, examine themselves and grow with confidence.
+Conditions of worth?|Love or approval given only when others’ expectations are met; leads to devalued potential and reliance on external validation.
+Incongruence?|Acting on others’ expectations instead of one’s own nature, causing internal and relational conflict; linked to higher anxiety.
+Congruence?|Trusting one’s own perceptions and positive nature; acting effectively and learning from mistakes.
+Core goal of person-centered counseling?|Move clients from incongruence to congruence.
+Three core conditions of change?|Genuineness, acceptance and caring, and empathic understanding.
+Genuineness?|The counselor is real and authentic; revealing fallibility shows it is safe to be genuine.
+Empathic understanding?|Understanding the client’s internal frame of reference, setting aside bias, and communicating that understanding.
+Internal locus of control?|Clients direct their own lives instead of relying on others; develops as protective masks drop.
+Active listening?|Face the client, keep eye contact, lean forward, use appropriate body language.
+Reflection of content and feelings?|Mirror words and underlying emotions so clients can revise and expand their self-perceptions.
+Immediacy?|Focus on the here-and-now between counselor and client, with immediate feedback; more valuable than distant past events.
+What does the approach avoid?|Diagnostic labeling, rigid treatment planning and over-directing; assessment is collaborative.
+Limitations of person-centered therapy?|Deceptive simplicity, complex practice, little guidance on confrontation, heavy reliance on trust, few fallback techniques, pressure on new practitioners.`.split('\n').map(l=>l.split('|'));
+let ord=D.map((_,i)=>i),i=0,known={};
+const draw=()=>{const c=D[ord[i]];$('#card').classList.remove('f');$('#qq').textContent=c[0];$('#aa').textContent=c[1];$('#cnt').textContent='Card '+(i+1)+' of '+ord.length;$('#st').textContent=known[ord[i]]==1?'Got it':known[ord[i]]==2?'Again':'';
+$('#sc').textContent='Got it: '+Object.values(known).filter(v=>v==1).length+' · Again: '+Object.values(known).filter(v=>v==2).length+' · Total: '+D.length};
+const mv=d=>{i=(i+d+ord.length)%ord.length;draw()},mark=v=>{known[ord[i]]=v;mv(1)};
+$('#card').onclick=()=>$('#card').classList.toggle('f');$('#nx').onclick=()=>mv(1);$('#pv').onclick=()=>mv(-1);$('#ye').onclick=()=>mark(1);$('#no').onclick=()=>mark(2);
+$('#sh').onclick=()=>{ord=D.map((_,k)=>k);for(let n=ord.length-1;n>0;n--){const j=Math.random()*(n+1)|0;[ord[n],ord[j]]=[ord[j],ord[n]]}i=0;$('#ag').classList.remove('on');draw()};
+$('#ag').onclick=()=>{const on=$('#ag').classList.toggle('on');ord=on?D.map((_,k)=>k).filter(k=>known[k]==2):D.map((_,k)=>k);if(!ord.length){$('#ag').classList.remove('on');ord=D.map((_,k)=>k)}i=0;draw()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')mv(1);if(e.key==='ArrowLeft')mv(-1);if(e.key===' '&&e.target.id!=='card'){e.preventDefault();$('#card').classList.toggle('f')}});
+draw();
+const tree=$('#tree'),gs=[];
+$$('section.lesson').forEach(s=>{const g=document.createElement('div');g.className='g';g.setAttribute('style',s.getAttribute('style'));const b=document.createElement('button');b.innerHTML='<i></i>'+s.dataset.t.split(' · ')[1];const ul=document.createElement('ul');g.append(b,ul);tree.append(g);b.onclick=()=>g.classList.toggle('open');
+$$('#'+s.id+' h3').forEach((h,n)=>{h.id=s.id+'-'+n;const li=document.createElement('li');li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';ul.append(li);gs.push({a:li.firstChild,h,g})})});
+gs[0].g.classList.add('open');
+const spy=()=>{$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';let on=null;for(const x of gs){if(x.h.getBoundingClientRect().top<160)on=x;else break}
+if(on){gs.forEach(x=>x.a.classList.toggle('on',x===on));if(!$('#q').value)$$('.g').forEach(g=>g.classList.toggle('open',g===on.g))}};addEventListener('scroll',spy,{passive:true});spy();
+$('#q').oninput=e=>{const v=e.target.value.toLowerCase().trim();$$('.g').forEach(g=>{let hit=0;g.querySelectorAll('li').forEach(li=>{const x=gs.find(o=>o.a===li.firstChild);const m=!v||li.textContent.toLowerCase().includes(v)||x.h.parentElement.textContent.toLowerCase().includes(v);li.classList.toggle('hide',!m);if(m)hit=1});g.classList.toggle('hide',!hit);if(v&&hit)g.classList.add('open')})};
+$('#tb').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
+$('#tg').onclick=()=>$('#side').classList.add('open');
+$('#side').onclick=e=>{if(e.target.closest('a'))$('#side').classList.remove('open')};
+document.addEventListener('click',e=>{const s=$('#side');if(s.classList.contains('open')&&!s.contains(e.target)&&e.target.id!=='tg')s.classList.remove('open')});
+</script></body></html>
